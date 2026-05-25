@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo',sans-serif;
+}
+
+body{
+    background:black;
+    overflow-x:hidden;
+    color:white;
+}
+
+/* الصفحات */
+
+.page{
+    width:100%;
+    min-height:100vh;
+    position:absolute;
+    top:0;
+    left:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:black;
+    padding:20px;
+    transition:1s;
+}
+
+.active{
+    display:flex;
+}
+
+/* الصفحة الأولى */
+
+.glow-text{
+    font-size:60px;
+    color:#d76dff;
+    text-align:center;
+
+    text-shadow:
+    0 0 10px #d76dff,
+    0 0 20px #d76dff,
+    0 0 40px #b300ff,
+    0 0 80px #b300ff;
+
+    animation: glow 2s infinite alternate;
+
+    margin-bottom:40px;
+}
+
+@keyframes glow{
+
+    from{
+        text-shadow:
+        0 0 10px #d76dff,
+        0 0 20px #d76dff,
+        0 0 40px #b300ff;
+    }
+
+    to{
+        text-shadow:
+        0 0 20px #ffffff,
+        0 0 40px #d76dff,
+        0 0 80px #b300ff;
+    }
+
+}
+
+.password-box{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+}
+
+.password-box input{
+
+    width:320px;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:14px;
+
+    background:#111;
+    color:white;
+
+    font-size:20px;
+    text-align:center;
+
+    border:2px solid #b300ff;
+
+    box-shadow:0 0 20px #b300ff;
+}
+
+.password-box button{
+
+    padding:12px 35px;
+
+    border:none;
+    border-radius:12px;
+
+    background:#b300ff;
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.password-box button:hover{
+    transform:scale(1.08);
+}
+
+.hint{
+    color:#ccc;
+    font-size:18px;
+}
+
+/* الكتاب */
+
+.book-container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:30px;
+}
+
+.book{
+
+    width:260px;
+    height:340px;
+
+    background:linear-gradient(135deg,#1e0028,#7600a8);
+
+    border-radius:15px;
+
+    position:relative;
+
+    cursor:pointer;
+
+    transform-style:preserve-3d;
+
+    transition:1s;
+
+    box-shadow:
+    0 0 20px #b300ff,
+    0 0 60px #6d00ff;
+
+}
+
+.book::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:20px;
+    height:100%;
+
+    background:#120018;
+
+    border-radius:15px 0 0 15px;
+}
+
+.book.open{
+    transform:rotateY(-25deg);
+}
+
+.book-text{
+
+    font-size:28px;
+
+    color:white;
+
+    text-shadow:0 0 10px white;
+}
+
+/* الرسالة */
+
+.message-page{
+
+    overflow-y:auto;
+
+    align-items:flex-start;
+
+    padding:50px 0;
+}
+
+.message-box{
+
+    width:85%;
+    max-width:850px;
+
+    margin:auto;
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    line-height:2.3;
+
+    text-align:center;
+
+    font-size:25px;
+
+    box-shadow:0 0 35px rgba(179,0,255,0.5);
+
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.next-btn{
+
+    margin-top:35px;
+
+    padding:14px 35px;
+
+    border:none;
+    border-radius:14px;
+
+    background:#b300ff;
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.next-btn:hover{
+    transform:scale(1.08);
+}
+
+/* الصور */
+
+.image-page{
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    gap:25px;
+}
+
+.image-page img{
+
+    width:320px;
+    height:430px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 0 20px #b300ff,
+    0 0 50px #b300ff;
+
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+/* النهاية */
+
+.final-page{
+    overflow:hidden;
+}
+
+.light{
+
+    position:absolute;
+
+    top:0;
+
+    width:220px;
+    height:100vh;
+
+    background:linear-gradient(to bottom,
+    rgba(255,255,255,0.5),
+    rgba(255,255,255,0));
+
+    filter:blur(20px);
+
+    animation: lightMove 4s infinite alternate;
+}
+
+@keyframes lightMove{
+
+    from{
+        transform:translateX(-120px);
+    }
+
+    to{
+        transform:translateX(120px);
+    }
+
+}
+
+.final-text{
+
+    z-index:5;
+
+    font-size:65px;
+
+    text-shadow:
+    0 0 10px white,
+    0 0 20px white,
+    0 0 40px #b300ff;
+
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+/* موبايل */
+
+@media(max-width:768px){
+
+    .glow-text{
+        font-size:38px;
+    }
+
+    .message-box{
+        font-size:20px;
+        line-height:2;
+    }
+
+    .final-text{
+        font-size:42px;
+    }
+
+    .book{
+        width:220px;
+        height:300px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- موسيقى -->
+<audio id="music" loop>
+    <source src="PUT-MUSIC-LINK-HERE.mp3" type="audio/mp3">
+</audio>
+
+<!-- الصفحة الأولى -->
+
+<div class="page active" id="page1">
+
+    <div class="glow-text">
+        كل سنه ونتي طيبة يماما
+    </div>
+
+    <div class="password-box">
+
+        <input type="password" id="password" placeholder="اكتبي الباسوورد">
+
+        <div class="hint">
+            اكتبي تاريخ ميلادك يقمري ✨
+        </div>
+
+        <button onclick="checkPassword()">
+            دخول
+        </button>
+
+    </div>
+
+</div>
+
+<!-- صفحة الكتاب -->
+
+<div class="page" id="page2">
+
+    <div class="book-container">
+
+        <div class="book" id="book" onclick="openBook()"></div>
+
+        <div class="book-text">
+            دوسي هنا يماما 🤍
+        </div>
+
+    </div>
+
+</div>
+
+<!-- الرسالة -->
+
+<div class="page message-page" id="page3">
+
+    <div class="message-box">
+
+        انا مش عارف هتشوفي الكلام ده امتا ومش عارف الي بينا هيكون اتصلح ولا لا
+        <br><br>
+
+        ومش عارف الدنيا هتودينا فين كمان شويه بس الثابت بالنسبالي ومتغيرش اني لسه بحبك وهفضل احبك ومش عاوز غيرك
+        <br><br>
+
+        كان نفسي اكون معاكي اليوم ده زي م كنت راسم ومخطط وكنت عاوز ابسطك بس عادي المهم ان كله بخير وتمام معاكي
+        <br><br>
+
+        كل سنه ونتي طيبه يحبيبي 🤍
+
+        <button class="next-btn" onclick="nextPage(4)">
+            الصفحة التانيه
+        </button>
+
+    </div>
+
+</div>
+
+<!-- الصورة الأولى -->
+
+<div class="page" id="page4">
+
+    <div class="image-page">
+
+        <!-- حط لينك الصورة الأولى هنا -->
+        <img src="<a href="https://postimg.cc/kBqYJd3b" target="_blank"><img src="https://i.postimg.cc/m2FvSbm8/63f3a7ea-b772-4640-8a2f-041e37fbe49d.jpg" alt="63f3a7ea-b772-4640-8a2f-041e37fbe49d"></a>">
+
+        <button class="next-btn" onclick="nextPage(5)">
+            الصفحة الي بعدها
+        </button>
+
+    </div>
+
+</div>
+
+<!-- الصورة الثانية -->
+
+<div class="page" id="page5">
+
+    <div class="image-page">
+
+        <!-- حط لينك الصورة الثانية هنا -->
+        <img src="PUT-IMAGE-2-LINK-HERE">
+
+        <button class="next-btn" onclick="nextPage(6)">
+            الصفحة الي بعدها
+        </button>
+
+    </div>
+
+</div>
+
+<!-- الصورة الثالثة -->
+
+<div class="page" id="page6">
+
+    <div class="image-page">
+
+        <!-- حط لينك الصورة الثالثة هنا -->
+        <img src="<a href="https://postimg.cc/N5BCswqJ" target="_blank"><img src="https://i.postimg.cc/L6ZcVHyp/24e68085-8f7a-4ac7-99a1-db103016306e.jpg" alt="24e68085-8f7a-4ac7-99a1-db103016306e"></a>">
+
+        <button class="next-btn" onclick="nextPage(7)">
+            الصفحة الي بعدها
+        </button>
+
+    </div>
+
+</div>
+
+<!-- الصورة الرابعة -->
+
+<div class="page" id="page7">
+
+    <div class="image-page">
+
+        <!-- حط لينك الصورة الرابعة هنا -->
+        <img src="<a href="https://postimg.cc/DStzG6cs" target="_blank"><img src="https://i.postimg.cc/XvvBTDG2/0e817996-6338-4ba2-b478-03daf623cdab.jpg" alt="0e817996-6338-4ba2-b478-03daf623cdab"></a>">
+
+        <button class="next-btn" onclick="nextPage(8)">
+            النهاية
+        </button>
+
+    </div>
+
+</div>
+
+<!-- النهاية -->
+
+<div class="page final-page" id="page8">
+
+    <div class="light"></div>
+
+    <div class="final-text">
+        بحبك يماما 🤍
+    </div>
+
+</div>
+
+<script>
+
+function nextPage(id){
+
+    document.querySelectorAll('.page').forEach(page=>{
+
+        page.classList.remove('active');
+
+    });
+
+    document.getElementById('page'+id).classList.add('active');
+
+    window.scrollTo(0,0);
+}
+
+function checkPassword(){
+
+    let pass = document.getElementById('password').value;
+
+    if(pass === "2062003"){
+
+        nextPage(2);
+
+    }else{
+
+        alert("الباسوورد غلط 😢");
+
+    }
+}
+
+function openBook(){
+
+    document.getElementById('book').classList.add('open');
+
+    document.getElementById('music').play();
+
+    setTimeout(()=>{
+
+        nextPage(3);
+
+    },1200);
+}
+
+</script>
+
+</body>
+
+</html>
